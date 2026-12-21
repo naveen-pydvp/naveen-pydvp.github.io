@@ -1,0 +1,225 @@
+:root {
+  --paper: #eef2f6;
+  --tint: #e1e8f0;
+  --ink: #13213c;
+  --cobalt: #2b44ff;
+  --sun: #ffb703;
+  --muted: #4a5873;
+  --bs-body-font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--bs-body-font-family);
+  line-height: 1.65;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: "Bricolage Grotesque", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a { color: var(--cobalt); }
+a:focus-visible, .btn:focus-visible, .navbar-toggler:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
+
+/* Nav */
+.site-nav { background: var(--paper); border-bottom: 2px solid var(--ink); }
+.navbar-brand { font-weight: 800; color: var(--ink); }
+.nav-link { color: var(--ink); font-weight: 500; }
+.nav-link:hover { color: var(--cobalt); }
+
+/* Hero */
+.hero { padding: 6rem 0 5rem; }
+.hero-note {
+  display: inline-block;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.hero-title {
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7.5vw, 5.75rem);
+  line-height: 1.02;
+  max-width: 16ch;
+  margin-bottom: 1.5rem;
+}
+.hero-sub { font-size: 1.2rem; color: var(--muted); }
+
+/* Buttons */
+.btn-ink { background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 0; }
+.btn-ink:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn-outline-ink { background: transparent; color: var(--ink); border: 2px solid var(--ink); border-radius: 0; }
+.btn-outline-ink:hover { background: var(--ink); color: #fff; }
+
+/* Sections */
+.section { padding: 5rem 0; }
+.section-tint { background: var(--tint); }
+.section h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.75rem); }
+.prose { max-width: 62ch; font-size: 1.1rem; }
+.profile-img { width: 100%; max-width: 240px; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
+
+/* Projects */
+.project {
+  height: 100%;
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 1.5rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.project:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--cobalt); }
+.project h3 { font-size: 1.4rem; font-weight: 700; }
+.tags { color: var(--muted); font-size: 0.95rem; }
+.project-link { font-weight: 500; margin-right: 1.25rem; }
+
+/* Contact */
+.section-ink { background: var(--ink); color: #fff; }
+.section-ink a:not(.btn) { color: var(--sun); }
+.section-ink .btn-light { border-radius: 0; font-weight: 500; }
+
+.site-footer { padding: 1.5rem 0; color: var(--muted); font-size: 0.95rem; }
+
+/* Dark nav to match the hero */
+.site-nav { background: #0a0a0c; border-bottom: 1px solid #222; }
+.site-nav .navbar-brand, .site-nav .nav-link { color: #fff; }
+.site-nav .nav-link:hover { color: #ff5a24; }
+.site-nav .navbar-toggler { border-color: #555; }
+.site-nav .navbar-toggler-icon { filter: invert(1); }
+
+/* Hero */
+.hx {
+  position: relative;
+  min-height: calc(100vh - 62px);
+  min-height: calc(100svh - 62px);
+  background: #0a0a0c;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hx-bg {
+  position: absolute;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(5rem, 26vw, 24rem);
+  line-height: 0.95;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ff4d1a 0%, #e0360f 45%, rgba(224, 54, 15, 0) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  z-index: -2;
+}
+
+.hx-photo {
+  position: absolute;
+  bottom: 0;
+  right: 5vw;
+  left: auto;
+  transform: none;
+  height: 88%;
+  max-width: 55%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 55%, transparent 100%);
+  z-index: -1;
+}
+
+.hx-content {
+  position: absolute;
+  left: 6vw;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.hx-hello {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  margin: 0 0 0.25rem;
+}
+.hx-name {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.hx-name span { color: #ff5a24; }
+.hx-role { color: #cfcfd4; margin: 0.75rem 0 0; }
+
+/* Floating skill tags */
+.chip {
+  position: absolute;
+  z-index: 2;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #0a0a0c;
+  border-radius: 6px;
+  animation: float 4s ease-in-out infinite;
+}
+.c1 { top: 52%; left: 52%; background: #ffd23f; transform: rotate(-4deg); }
+.c2 { top: 64%; left: 30%; background: #38d6c4; transform: rotate(3deg); animation-delay: -1s; }
+.c3 { top: 32%; left: 88%; background: #7c8cff; transform: rotate(5deg); animation-delay: -2s; }
+.c4 { top: 76%; left: 84%; background: #ff8f6b; transform: rotate(-3deg); animation-delay: -3s; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: reduce) { .chip { animation: none; } }
+
+/* Bottom bar */
+.hx-bar {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hx-status i {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #3ddc84;
+  margin-right: 0.5rem;
+}
+.hx-cta {
+  background: #ff5a24;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.hx-cta:hover { background: #fff; color: #0a0a0c; }
+
+/* Phones */
+@media (max-width: 767px) {
+  .hx-content { top: 20%; }
+  .hx-photo { right: 0; height: 62%; max-width: 100%; }
+  .c1 { left: 50%; top: 58%; } .c3 { left: 66%; top: 34%; }
+  .c2 { left: 6%; top: 72%; } .c4 { left: 62%; top: 76%; }
+}
