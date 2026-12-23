@@ -223,3 +223,71 @@ a:focus-visible, .btn:focus-visible, .navbar-toggler:focus-visible {
   .c1 { left: 50%; top: 58%; } .c3 { left: 66%; top: 34%; }
   .c2 { left: 6%; top: 72%; } .c4 { left: 62%; top: 76%; }
 }
+
+/* ===== Dark theme for the whole site ===== */
+:root {
+  --dark: #0a0a0c;
+  --dark-2: #121217;
+  --line: #2a2a33;
+  --orange: #ff5a24;
+  --soft: #cfcfd4;
+  --dim: #9a9aa5;
+}
+
+body { background: var(--dark); color: #fff; }
+
+/* Sections */
+.section { background: var(--dark); border-top: 1px solid var(--line); }
+.section-tint { background: var(--dark-2); }
+
+/* Headings like the hero */
+.section h2 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+}
+.section h2::after { content: "."; color: var(--orange); }
+.section h3 { color: #fff; }
+
+/* Text */
+.prose, .section p { color: var(--soft); }
+.tags { color: var(--dim); }
+a { color: var(--orange); }
+a:hover { color: #fff; }
+
+/* Buttons */
+.btn-ink { background: var(--orange); border-color: var(--orange); color: #fff; }
+.btn-ink:hover { background: #fff; border-color: #fff; color: var(--dark); }
+.btn-outline-ink { color: #fff; border-color: #fff; }
+.btn-outline-ink:hover { background: #fff; color: var(--dark); }
+
+/* About photo */
+.profile-img { border: 2px solid var(--orange); }
+
+/* Project cards */
+.project {
+  background: var(--dark);
+  border: 1px solid var(--line);
+  color: var(--soft);
+}
+.project:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--orange); }
+.project h3 { color: #fff; }
+.project li { color: var(--soft); margin-bottom: 0.25rem; }
+.project strong { color: #fff; }
+
+/* Skills */
+#skills h3 { color: var(--orange); font-family: "Anton", sans-serif; font-weight: 400; letter-spacing: 0.03em; text-transform: uppercase; }
+
+/* Contact: orange glow like the hero */
+.section-ink {
+  background: linear-gradient(180deg, var(--dark) 0%, #3a1306 55%, #ff4d1a 130%);
+  color: #fff;
+}
+.section-ink a:not(.btn) { color: #fff; text-decoration: underline; }
+.section-ink .btn-light { background: #fff; color: var(--dark); }
+.section-ink .btn-light:hover { background: var(--orange); color: #fff; }
+
+/* Footer */
+.site-footer { background: var(--dark); color: var(--dim); border-top: 1px solid var(--line); }
